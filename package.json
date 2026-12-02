@@ -1,0 +1,20 @@
+{
+  "name": "prerender-poc-1",
+  "version": "1.0.0",
+  "description": "Prerender backend for JS-rendered pages",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@sparticuz/chromium": "^131.0.1",
+    "express": "^4.21.2",
+    "puppeteer": "^24.13.0",
+    "puppeteer-core": "^24.13.0"
+  }
+}
