@@ -23,9 +23,10 @@ async function getBrowser() {
     const executablePath = await chromium.executablePath();
     browserPromise = puppeteer.launch({
       executablePath: executablePath,
-      args: chromium.args,
+      args: [...chromium.args, "--no-sandbox", "--disable-setuid-sandbox"],
       defaultViewport: chromium.defaultViewport,
-      headless: chromium.headless
+      headless: chromium.headless,
+      ignoreHTTPSErrors: true
     });
   }
 
@@ -111,7 +112,10 @@ exports.handler = async function handler(event) {
     return {
       statusCode: 502,
       headers: { "content-type": "application/json; charset=utf-8" },
-      body: JSON.stringify({ error: "Failed to prerender target URL" })
+      body: JSON.stringify({
+        error: "Failed to prerender target URL",
+        detail: error && error.message ? error.message : "unknown error"
+      })
     };
   }
 };
